@@ -17,3 +17,5 @@ require(__DIR__ . '/controller/commandes.controller.php');
 $productsArchived = [];
 
 menuProducts();
+
+

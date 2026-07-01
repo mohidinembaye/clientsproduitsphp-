@@ -1,5 +1,6 @@
 <?php
 
 function menuProducts(): void {
-    saveProduct();
+   // saveProduct();
+    archiverProduit ();
 }

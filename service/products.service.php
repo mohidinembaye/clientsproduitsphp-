@@ -14,7 +14,6 @@ function saveProduct(){
         "libele" => $libelle,
     ];
     $products[] = $newProduct;
-    var_dump($products);
 
 
     
@@ -33,4 +32,33 @@ function genererReference(array $products): string {
         $ref = "REF";
     }
     return $ref . $taille;
+}
+
+
+function getProductByLibele (array $products, string $value): int{
+    foreach ($products as $index => $product) {
+                    if ($product["libele"] === $value){
+                    return $index;
+                }
+            }
+            return -1 ;
+}
+
+    function supprimerProduit (int $index, array &$products): array {
+            return array_splice($products, $index, 1)[0];
+            
+    }  
+
+
+function archiverProduit(): void {
+    global $productsArchived, $products;
+    $value = saisie("Veuillez renseigner le libellé \n");
+    $indexArchived = getProductByLibele($products, $value);
+    if ($indexArchived !== -1) {
+        $productArchived = supprimerProduit($indexArchived, $products);
+        $productsArchived[] = $productArchived;
+        echo "Produit archivé avec succès\n";
+    } else {
+        echo "Produit non trouvé\n";
+    }
 }
