@@ -68,3 +68,17 @@ function listerProduits(array $products) : void {
         echo "Libellé: {$product["libele"]}\n";
     }
 }
+function listerClientsSansCommande(array $clients, array $commandes): void {
+    foreach ($clients as $index => $client) {
+        $aCommande = false;
+        foreach ($commandes as $commande) {
+            if ($commande["client"] === $index) {
+                $aCommande = true;
+                break;
+            }
+        }
+        if (!$aCommande) {
+            echo "Nom: {$client["nomPrenom"]}\n";
+        }
+    }
+}
