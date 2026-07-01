@@ -62,3 +62,9 @@ function archiverProduit(): void {
         echo "Produit non trouvé\n";
     }
 }
+function listerProduits(array $products) : void {
+    foreach ($products as $product){
+        
+        echo "Libellé: {$product["libele"]}\n";
+    }
+}
